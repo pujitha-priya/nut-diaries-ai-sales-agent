@@ -1,0 +1,24 @@
+{
+  "name": "nut-diaries-ai-sales-agent",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:all": "concurrently \"npm:dev:server\" \"npm:dev:client\" \"npm:dev:ai\"",
+    "dev:ai": "cd ai-service && python -m uvicorn app.main:app --reload --port 8000",
+    "dev:server": "npm --workspace server run dev",
+    "dev:client": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "start": "npm --workspace server start",
+    "test": "npm --workspace server test",
+    "test:python": "cd ai-service && python -m unittest discover -s tests -v",
+    "test:all": "npm test && npm run test:python"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
